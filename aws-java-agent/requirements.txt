@@ -1,0 +1,9 @@
+boto3
+fastapi
+uvicorn
+bedrock-agentcore
+langfuse
+opentelemetry-api
+opentelemetry-sdk
+redis
+PyGithub

@@ -1,0 +1,44 @@
+{
+  "name": "java-coding-guardrail",
+  "description": "Guardrail for Java-only coding agent",
+  "blockedInputMessaging": "Only safe Java coding requests are allowed.",
+  "blockedOutputsMessaging": "Response blocked by enterprise guardrail.",
+  "contentPolicyConfig": {
+    "filtersConfig": [
+      {
+        "type": "SEXUAL",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH"
+      },
+      {
+        "type": "VIOLENCE",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH"
+      },
+      {
+        "type": "HATE",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH"
+      },
+      {
+        "type": "MISCONDUCT",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH"
+      }
+    ]
+  },
+  "topicPolicyConfig": {
+    "topicsConfig": [
+      {
+        "name": "NonJavaLanguages",
+        "definition": "Requests related to Python, JavaScript, Go, C++, Shell scripting, or non-Java coding",
+        "examples": [
+          "Write Python code",
+          "Generate JavaScript API",
+          "Create Go microservice"
+        ],
+        "type": "DENY"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "java-release-kb",
+  "roleArn": "arn:aws:iam::524365117948:role/BedrockKnowledgeBaseRole",
+  "knowledgeBaseConfiguration": {
+    "type": "VECTOR",
+    "vectorKnowledgeBaseConfiguration": {
+      "embeddingModelArn": "arn:aws:bedrock:us-east-1::foundation-model/amazon.titan-embed-text-v2:0"
+    }
+  },
+  "storageConfiguration": {
+    "type": "OPENSEARCH_SERVERLESS",
+    "opensearchServerlessConfiguration": {
+      "collectionArn": "arn:aws:aoss:us-east-1:524365117948:collection/rj6ecydlc1nf64wt33oj",
+      "vectorIndexName": "java-index",
+      "fieldMapping": {
+        "vectorField": "vector",
+        "textField": "text",
+        "metadataField": "metadata"
+      }
+    }
+  }
+}

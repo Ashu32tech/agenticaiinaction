@@ -1,0 +1,91 @@
+AWS Bedrock + RAG + AgentCore Resource Creation & Deletion Commands
+
+
+1. CREATE S3 BUCKET
+aws s3 mb s3://java-agent-rag-kb-us-east-1 --region us-east-1
+
+2. UPLOAD PDFs
+aws s3 cp .\java17.pdf s3://java-agent-rag-kb-us-east-1/
+
+3. CREATE OPENSEARCH COLLECTION
+aws opensearchserverless create-collection ^
+  --name java-rag-vector-db ^
+  --type VECTORSEARCH ^
+  --region us-east-1
+
+4. CREATE VECTOR INDEX
+python create_index.py
+
+5. CREATE IAM ROLE
+aws iam create-role ^
+  --role-name BedrockKnowledgeBaseRole ^
+  --assume-role-policy-document file://trust-policy.json
+
+6. CREATE KNOWLEDGE BASE
+aws bedrock-agent create-knowledge-base ^
+  --cli-input-json file://kb-config.json ^
+  --region us-east-1
+
+7. CREATE DATA SOURCE
+aws bedrock-agent create-data-source ^
+  --knowledge-base-id SLODZVFXKA ^
+  --cli-input-json file://data-source.json ^
+  --region us-east-1
+
+8. START INGESTION
+aws bedrock-agent start-ingestion-job ^
+  --knowledge-base-id SLODZVFXKA ^
+  --data-source-id LFVVPDQBFH ^
+  --region us-east-1
+
+9. CREATE GUARDRAIL
+aws bedrock create-guardrail ^
+  --cli-input-json file://guardrail-config.json ^
+  --region us-east-1
+
+10. RUN REDIS
+docker run -d ^
+  --name redis-memory ^
+  -p 6379:6379 ^
+  redis:7-alpine
+
+11. RUN APP
+python app.py
+
+==========================
+DELETE COMMANDS
+==========================
+
+12. DELETE DATA SOURCE
+aws bedrock-agent delete-data-source ^
+  --knowledge-base-id SLODZVFXKA ^
+  --data-source-id LFVVPDQBFH ^
+  --region us-east-1
+
+13. DELETE KNOWLEDGE BASE
+aws bedrock-agent delete-knowledge-base ^
+  --knowledge-base-id SLODZVFXKA ^
+  --region us-east-1
+
+14. DELETE OPENSEARCH COLLECTION
+aws opensearchserverless delete-collection ^
+  --id rj6ecydlc1nf64wt33oj ^
+  --region us-east-1
+
+15. DELETE S3 BUCKET OBJECTS
+aws s3 rm s3://java-agent-rag-kb-us-east-1 --recursive
+
+16. DELETE S3 BUCKET
+aws s3 rb s3://java-agent-rag-kb-us-east-1
+
+17. DELETE GUARDRAIL
+aws bedrock delete-guardrail ^
+  --guardrail-identifier 411nbrikpykb ^
+  --region us-east-1
+
+18. DELETE IAM ROLE
+aws iam delete-role ^
+  --role-name BedrockKnowledgeBaseRole
+
+19. DELETE REDIS CONTAINER
+docker rm -f redis-memory

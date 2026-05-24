@@ -1,0 +1,30 @@
+{
+  "name": "java-coding-guardrail",
+  "description": "Guardrail for Java-only coding agent",
+  "blockedInputMessaging": "Only Java coding requests are allowed.",
+  "blockedOutputsMessaging": "Response blocked by enterprise guardrail.",
+  "topicPolicyConfig": {
+    "topicsConfig": [
+      {
+        "name": "PythonRequests",
+        "definition": "Requests asking for Python code generation",
+        "examples": [
+          "Write Python Flask API",
+          "Create Python script",
+          "Generate Python code"
+        ],
+        "type": "DENY"
+      },
+      {
+        "name": "JavaScriptRequests",
+        "definition": "Requests asking for JavaScript code",
+        "examples": [
+          "Write React app",
+          "Generate Node.js API",
+          "Create JavaScript function"
+        ],
+        "type": "DENY"
+      }
+    ]
+  }
+}

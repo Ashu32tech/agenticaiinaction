@@ -1,0 +1,11 @@
+{
+  "Rules": [
+    {
+      "ResourceType": "collection",
+      "Resource": [
+        "collection/java-rag-vector-db"
+      ]
+    }
+  ],
+  "AWSOwnedKey": true
+}

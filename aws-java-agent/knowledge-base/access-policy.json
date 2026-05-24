@@ -1,0 +1,27 @@
+[
+  {
+    "Rules": [
+      {
+        "ResourceType": "collection",
+        "Resource": [
+          "collection/java-rag-vector-db"
+        ],
+        "Permission": [
+          "aoss:*"
+        ]
+      },
+      {
+        "ResourceType": "index",
+        "Resource": [
+          "index/java-rag-vector-db/*"
+        ],
+        "Permission": [
+          "aoss:*"
+        ]
+      }
+    ],
+    "Principal": [
+      "arn:aws:iam::524365117948:root"
+    ]
+  }
+]

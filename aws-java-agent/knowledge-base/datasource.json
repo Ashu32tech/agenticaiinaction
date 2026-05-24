@@ -1,0 +1,19 @@
+{
+  "knowledgeBaseId": "SLODZVFXKA",
+  "name": "java-release-datasource",
+  "dataSourceConfiguration": {
+    "type": "S3",
+    "s3Configuration": {
+      "bucketArn": "arn:aws:s3:::java-agent-rag-kb-us-east-1"
+    }
+  },
+  "vectorIngestionConfiguration": {
+    "chunkingConfiguration": {
+      "chunkingStrategy": "FIXED_SIZE",
+      "fixedSizeChunkingConfiguration": {
+        "maxTokens": 300,
+        "overlapPercentage": 10
+      }
+    }
+  }
+}
