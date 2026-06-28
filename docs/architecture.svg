@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <style>
+    .box { fill:#ffffff; stroke:#1f4e79; stroke-width:2; rx:8; }
+    .title { font: bold 18px Arial; fill:#0b3b61 }
+    .label { font: 14px Arial; fill:#0b3b61 }
+    .arrow { stroke:#1f4e79; stroke-width:2; fill:none; marker-end:url(#arrowhead); }
+    .small { font: 12px Arial; fill:#0b3b61 }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1f4e79" />
+    </marker>
+  </defs>
+
+  <!-- User -->
+  <rect x="50" y="40" width="220" height="70" class="box" />
+  <text x="160" y="82" text-anchor="middle" class="title">User Query</text>
+
+  <!-- LangGraph Agent -->
+  <rect x="320" y="40" width="420" height="70" class="box" />
+  <text x="530" y="82" text-anchor="middle" class="title">LangGraph Agent Workflow</text>
+
+  <!-- Tool Validation -->
+  <rect x="50" y="150" width="300" height="120" class="box" />
+  <text x="200" y="185" text-anchor="middle" class="title">Tool Validation</text>
+  <text x="200" y="205" text-anchor="middle" class="small">(Langfuse)</text>
+  <text x="200" y="225" text-anchor="middle" class="label">- Tool selection</text>
+  <text x="200" y="245" text-anchor="middle" class="label">- Execution monitoring</text>
+
+  <!-- LLM Generation -->
+  <rect x="380" y="150" width="300" height="120" class="box" />
+  <text x="530" y="185" text-anchor="middle" class="title">LLM Generation</text>
+  <text x="530" y="205" text-anchor="middle" class="small">(GPT / Claude)</text>
+  <text x="530" y="225" text-anchor="middle" class="label">- Prompt processing</text>
+  <text x="530" y="245" text-anchor="middle" class="label">- Response generation</text>
+
+  <!-- Security Layer -->
+  <rect x="710" y="150" width="300" height="120" class="box" />
+  <text x="860" y="185" text-anchor="middle" class="title">Security Layer</text>
+  <text x="860" y="205" text-anchor="middle" class="small">(Guardrails AI)</text>
+  <text x="860" y="225" text-anchor="middle" class="label">- Injection detection</text>
+  <text x="860" y="245" text-anchor="middle" class="label">- PII masking</text>
+
+  <!-- LLM-as-Judge -->
+  <rect x="320" y="320" width="420" height="120" class="box" />
+  <text x="530" y="350" text-anchor="middle" class="title">LLM-as-a-Judge</text>
+  <text x="530" y="370" text-anchor="middle" class="small">(DeepEval + RAGAS — two LLMs)</text>
+  <text x="530" y="390" text-anchor="middle" class="label">- Confidence scoring (0-1)</text>
+
+  <!-- Confidence and Outcomes -->
+  <rect x="50" y="520" width="420" height="120" class="box" />
+  <text x="260" y="555" text-anchor="middle" class="title">Confidence Score</text>
+  <text x="260" y="575" text-anchor="middle" class="label">- Score (0-1)</text>
+  <text x="260" y="595" text-anchor="middle" class="label">- PASS &gt;= 0.90</text>
+
+  <rect x="520" y="520" width="420" height="120" class="box" />
+  <text x="730" y="555" text-anchor="middle" class="title">Outcomes</text>
+  <text x="730" y="575" text-anchor="middle" class="label">- PASS: Langfuse Observability</text>
+  <text x="730" y="595" text-anchor="middle" class="label">- FAIL: Human Review</text>
+
+  <!-- KPI and Deployment -->
+  <rect x="320" y="690" width="420" height="80" class="box" />
+  <text x="530" y="720" text-anchor="middle" class="title">KPI Dashboard &amp; Production Deployment</text>
+
+  <!-- arrows -->
+  <path d="M270 75 L320 75" class="arrow" />
+  <path d="M530 75 L530 150" class="arrow" />
+
+  <path d="M320 170 L140 170" class="arrow" />
+  <path d="M320 170 L440 170" class="arrow" />
+  <path d="M740 170 L860 170" class="arrow" />
+
+  <path d="M530 270 L530 320" class="arrow" />
+
+  <path d="M530 380 L260 520" class="arrow" />
+  <path d="M530 380 L730 520" class="arrow" />
+
+  <path d="M260 640 L260 690" class="arrow" />
+  <path d="M730 640 L730 690" class="arrow" />
+
+  <path d="M530 740 L530 770" class="arrow" />
+
+  <!-- small labels near arrows -->
+  <text x="350" y="110" class="small">orchestrates</text>
+  <text x="650" y="110" class="small">applies guardrails</text>
+  <text x="550" y="300" class="small">judges</text>
+
+</svg>

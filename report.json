@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-06-28T00:24:21.942Z",
+  "query": "Test two-LLM judge run.",
+  "status": "FAIL",
+  "confidenceScore": 0.8,
+  "toolValidation": {
+    "selectedTools": [
+      "LangGraph Execution"
+    ],
+    "success": false,
+    "details": "Fallback to LangGraph execution only; no additional observability or consistency controls were detected."
+  },
+  "securityReview": {
+    "promptInjectionDetected": false,
+    "piiRisk": false,
+    "details": "Security checks passed. No prompt injection or PII detected."
+  },
+  "trace": [
+    {
+      "phase": "Tool selection",
+      "status": "FAIL",
+      "details": "Fallback to LangGraph execution only; no additional observability or consistency controls were detected."
+    },
+    {
+      "phase": "Prompt construction",
+      "status": "INFO",
+      "details": "Enterprise agent pipeline request:\n- User query: Test two-LLM judge run.\n- Ensure compliance, security, and tool observability are enforced."
+    },
+    {
+      "phase": "LLM generation",
+      "status": "INFO",
+      "details": "Enterprise assistant response for prompt:"
+    },
+    {
+      "phase": "Security review",
+      "status": "PASS",
+      "details": "Security checks passed. No prompt injection or PII detected."
+    },
+    {
+      "phase": "Confidence scoring",
+      "status": "FAIL",
+      "details": "Confidence score 0.80"
+    }
+  ],
+  "llmResponse": "Enterprise assistant response for prompt:\nEnterprise agent pipeline request:\n- User query: Test two-LLM judge run.\n- Ensure compliance, security, and tool observability are enforced.\n\nSummary: Apply enterprise validation controls, guardrails, and observability before confirming a secure recommendation.\nRecommendation: Use the selected tools to monitor execution, enforce policies, and keep the workflow within compliance bounds."
+}
